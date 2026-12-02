@@ -1,0 +1,286 @@
+/* Asta Circuit Rush — interface styling.
+   Dark glass HUD over the track, amber accent, everything off the road. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #0c1017;
+  color: #eef2f6;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+#stage {
+  position: relative;
+  width: min(1280px, 96vw, calc((100vh - 72px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  background: #22301f;
+}
+
+#game { display: block; width: 100%; height: 100%; }
+
+/* ---------- HUD ---------- */
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-weight: 700;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.hud-left {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lap {
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  background: rgba(10, 14, 20, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 4px 12px;
+  width: max-content;
+}
+
+.pos {
+  font-size: 34px;
+  line-height: 1;
+  width: max-content;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: rgba(10, 14, 20, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.pos-1 { color: #ffd94d; border-color: #ffd94d; }
+.pos-2 { color: #dfe6ee; }
+.pos-3 { color: #ff9d5c; }
+.pos-4 { color: #9fb0c3; }
+
+.laps-sub {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.75);
+  padding-left: 4px;
+}
+
+.hud-right {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.speed-box {
+  background: rgba(10, 14, 20, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 2px 12px 4px;
+  text-align: right;
+}
+
+.speed { font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.unit { font-size: 13px; color: #c8d3df; margin-left: 4px; }
+
+.clock { font-size: 18px; font-variant-numeric: tabular-nums; padding-right: 4px; }
+.lap-time { font-size: 12px; color: #c8d3df; font-variant-numeric: tabular-nums; padding-right: 4px; }
+
+#minimap {
+  margin-top: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(10, 14, 20, 0.6);
+}
+
+.hud-center {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  width: 80%;
+}
+
+.message {
+  display: inline-block;
+  font-size: 30px;
+  letter-spacing: 0.04em;
+  background: rgba(10, 14, 20, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 8px 22px;
+  border-radius: 10px;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.message.show { opacity: 1; }
+
+.countdown {
+  font-size: 120px;
+  line-height: 1;
+  color: #ffc93c;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.countdown.show { opacity: 1; transform: scale(1); }
+.countdown.go { color: #7ee081; }
+
+/* ---------- Overlays ---------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 11, 16, 0.55);
+  backdrop-filter: blur(2px);
+  pointer-events: auto;
+  z-index: 5;
+}
+
+.overlay.hidden { display: none; }
+
+.panel {
+  text-align: center;
+  max-width: 640px;
+  padding: 28px 36px;
+  background: rgba(12, 16, 23, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 12px 44px rgba(0, 0, 0, 0.5);
+}
+
+.kicker {
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: #ffc93c;
+  font-weight: 700;
+}
+
+.panel h1 {
+  margin: 8px 0 6px;
+  font-size: 58px;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+}
+
+.panel h2 { margin: 4px 0 8px; font-size: 30px; }
+
+.tagline { color: #c8d3df; font-size: 16px; line-height: 1.5; margin: 6px 0 18px; }
+.sub { color: #c8d3df; margin: 2px 0 14px; }
+.hint { color: #9fb0c3; font-size: 13px; margin-top: 14px; }
+
+.big-btn {
+  pointer-events: auto;
+  cursor: pointer;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #191204;
+  background: linear-gradient(180deg, #ffd94d, #f5a623);
+  border: none;
+  border-radius: 10px;
+  padding: 13px 34px;
+  box-shadow: 0 6px 18px rgba(245, 166, 35, 0.35);
+}
+.big-btn:hover { filter: brightness(1.07); }
+.big-btn:active { transform: translateY(1px); }
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 22px;
+  text-align: left;
+  font-size: 14px;
+  color: #dbe4ec;
+  margin: 20px auto 6px;
+  width: max-content;
+}
+.controls b {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  padding: 1px 7px;
+  margin-right: 4px;
+  font-size: 12px;
+}
+
+.fine { font-size: 12.5px; color: #9fb0c3; line-height: 1.55; margin: 12px 0 0; }
+
+#resultsBody table {
+  margin: 6px auto 4px;
+  border-collapse: collapse;
+  font-size: 16px;
+  min-width: 460px;
+}
+#resultsBody th, #resultsBody td {
+  padding: 7px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+#resultsBody th { color: #9fb0c3; font-size: 12px; letter-spacing: 0.14em; }
+#resultsBody tr.you-row td { color: #ffd94d; font-weight: 700; }
+#resultsBody .dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: -1px;
+}
+#resultsBody .you {
+  font-size: 11px;
+  background: #ffd94d;
+  color: #191204;
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-left: 6px;
+  vertical-align: 1px;
+}
+
+.mute-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  z-index: 6;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #eef2f6;
+  background: rgba(10, 14, 20, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 6px 11px;
+}
+
+.foot {
+  margin: 12px 0 4px;
+  font-size: 12.5px;
+  color: #7d8b9b;
+  text-align: center;
+  max-width: 900px;
+}

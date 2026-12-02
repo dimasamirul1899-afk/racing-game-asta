@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asta Circuit Rush — 3 laps, 4 cars, 1 sunset circuit</title>
+<meta name="description" content="Asta Circuit Rush: an original top-down 2D racing game. Three laps around a sunset circuit against three rivals. Brake early, drift the chicane, take the flag.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <!-- HUD: lap, position, speed, clock, minimap -->
+    <div id="hud" class="hud">
+      <div class="hud-left">
+        <div id="lap" class="lap">LAP 1/3</div>
+        <div id="position" class="pos pos-4">4th</div>
+        <div class="laps-sub">ASTA CIRCUIT RUSH</div>
+      </div>
+      <div class="hud-center">
+        <div id="message" class="message"></div>
+        <div id="countdown" class="countdown"></div>
+      </div>
+      <div class="hud-right">
+        <div class="speed-box">
+          <span id="speed" class="speed">0</span>
+          <span class="unit">km/h</span>
+        </div>
+        <div id="raceTime" class="clock">0:00.000</div>
+        <div id="bestLap" class="lap-time">BEST --:--.---</div>
+        <div id="lastLap" class="lap-time">LAST --:--.---</div>
+        <canvas id="minimap" width="208" height="144"></canvas>
+      </div>
+    </div>
+
+    <!-- Title screen -->
+    <div id="titleScreen" class="overlay">
+      <div class="panel">
+        <div class="kicker">MAKE.FUN · BEST RACING GAME</div>
+        <h1>ASTA<br>CIRCUIT RUSH</h1>
+        <p class="tagline">Three laps. Four cars. One sunset circuit.<br>
+        Brake early into the chicane, drift the hairpin, take the flag.</p>
+        <button id="startBtn" class="big-btn">▶ &nbsp;START RACE</button>
+        <div class="controls">
+          <div><b>↑ / W</b> accelerate</div>
+          <div><b>↓ / S</b> brake / reverse</div>
+          <div><b>← → / A D</b> steer</div>
+          <div><b>Space</b> handbrake drift</div>
+          <div><b>R</b> back on track</div>
+          <div><b>M</b> mute &nbsp;·&nbsp; <b>P</b> pause</div>
+        </div>
+        <p class="fine">You are ASTA #7 (gold). Rivals: KOMET #21, BAYU #12, SENJA #33.<br>
+        First across the line after 3 laps wins. Off the asphalt, the grass eats your speed.</p>
+      </div>
+    </div>
+
+    <!-- Results screen -->
+    <div id="resultsScreen" class="overlay hidden">
+      <div class="panel">
+        <div id="resultsBody"></div>
+        <button id="againBtn" class="big-btn">↻ &nbsp;RACE AGAIN</button>
+      </div>
+    </div>
+
+    <button id="muteBtn" class="mute-btn">🔊 Sound on</button>
+  </div>
+  <p class="foot">Asta Circuit Rush — an original game built for the make.fun best racing game bounty. No assets, no network: everything is drawn and synthesised in code.</p>
+</div>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
